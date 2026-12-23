@@ -4,6 +4,9 @@ nav-short: true
 title: Edit Event
 full-width: true
 ---
+<aside class="maintenance-notice" aria-label="Technical issues with the automation engine">
+  <p><strong>We are experiencing technical issues with the automation engine.</strong> <a href="https://openresearchcalendar.statuspage.io/incidents/l2szvql8pdrh">View the incident for details and updates.</a></p>
+</aside>
 <p style="text-align: center;">Use this page to edit an event that has already been submitted to the calendar.<br />Click the 'Edit-link' in the table below for the event you wish to change.</p>
 
 <div style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 15px; margin: 20px auto; max-width: 900px; text-align: center;">
