@@ -1,4 +1,5 @@
 ---
+description: Browse past issues of the Open Research Calendar newsletter by year and month, read the latest issue or subscribe.
 show-avatar: false
 nav-short: true
 full-width: true
@@ -8,45 +9,27 @@ full-width: true
 {% assign newsletters = site.static_files | where_exp: "file", "file.path contains '/email-newsletter/archive/'" | sort: "basename" | reverse %}
 {% assign archive_years = newsletters | group_by_exp: "file", "file.basename | slice: 0, 2" %}
 {% assign archive_years = archive_years | sort: "name" | reverse %}
+{% assign current_year = site.time | date: "%y" %}
 {% assign latest_issue = newsletters | first %}
 
 <div class="orc-archive-page">
   <section class="orc-panel orc-archive-hero">
-    <div class="orc-archive-hero__copy">
-      <p class="orc-panel__eyebrow">Email Newsletter</p>
-      <h1>Browse previous issues</h1>
-      <p class="orc-archive-hero__intro">
-        Explore the Open Research Calendar newsletter archive by year, then month. Each issue opens as the original archived HTML newsletter.
-      </p>
-
+    <div>
+      <h1>Newsletter archive</h1>
       {% if latest_issue %}
         {% assign latest_parts = latest_issue.basename | split: "_" %}
-        {% assign latest_year = "20" | append: latest_parts[0] %}
-        {% assign latest_month = latest_parts[2] %}
+        <p class="orc-archive-hero__intro">
+          {{ newsletters.size }} issue{% unless newsletters.size == 1 %}s{% endunless %} across {{ archive_years.size }} year{% unless archive_years.size == 1 %}s{% endunless %}.
+          Select a year to browse by month.
+        </p>
         <div class="orc-archive-actions">
-          <a class="orc-button orc-button--primary" href="{{ latest_issue.path | relative_url }}">Read the latest issue</a>
+          <a class="orc-button orc-button--primary" href="{{ latest_issue.path | relative_url }}">Latest issue ({{ latest_parts[2] }} 20{{ latest_parts[0] }})</a>
           <a class="orc-button orc-button--secondary" href="{{ '/email-subscribe' | relative_url }}">Subscribe to new issues</a>
-        </div>
-
-        <div class="orc-archive-stats" aria-label="Archive summary">
-          <article class="orc-archive-stat">
-            <p class="orc-archive-stat__label">Issues archived</p>
-            <p class="orc-archive-stat__value">{{ newsletters | size }}</p>
-          </article>
-          <article class="orc-archive-stat">
-            <p class="orc-archive-stat__label">Years covered</p>
-            <p class="orc-archive-stat__value">{{ archive_years | size }}</p>
-          </article>
-          <article class="orc-archive-stat">
-            <p class="orc-archive-stat__label">Latest issue</p>
-            <p class="orc-archive-stat__value">{{ latest_month }} {{ latest_year }}</p>
-          </article>
         </div>
       {% endif %}
     </div>
 
     <aside class="orc-archive-note">
-      <p class="orc-archive-note__eyebrow">Archive note</p>
       <h2>Older links may have changed</h2>
       <p>
         Archived newsletters are preserved as originally sent, so some event or registration links may no longer work exactly as they did at the time.
@@ -56,33 +39,21 @@ full-width: true
   </section>
 
   {% if newsletters.size > 0 %}
-    <div class="orc-archive-years">
+    <div class="orc-panel orc-archive-years">
       {% for year_group in archive_years %}
         {% assign year_items = year_group.items | sort: "basename" | reverse %}
-        <section class="orc-panel orc-year-panel" aria-labelledby="archive-year-{{ year_group.name }}">
-          <div class="orc-year-panel__header">
-            <div>
-              <p class="orc-panel__eyebrow">Archive Year</p>
-              <h2 id="archive-year-{{ year_group.name }}">20{{ year_group.name }}</h2>
-            </div>
-            <p class="orc-year-panel__count">{{ year_items | size }} issues</p>
-          </div>
-
+        <details class="orc-year-panel"{% if year_group.name == current_year %} open{% endif %}>
+          <summary class="orc-year-panel__header" id="archive-year-{{ year_group.name }}">
+            <span>20{{ year_group.name }}</span>
+            <span class="orc-year-panel__count">{{ year_items.size }} issue{% unless year_items.size == 1 %}s{% endunless %}</span>
+          </summary>
           <div class="orc-year-grid">
             {% for file in year_items %}
               {% assign parts = file.basename | split: "_" %}
-              {% assign month_number = parts[1] %}
-              {% assign month_name = parts[2] %}
-              {% assign issue_year = "20" | append: parts[0] %}
-              <article class="orc-issue-card">
-                <p class="orc-issue-card__eyebrow">Month {{ month_number }}</p>
-                <h3>{{ month_name }}</h3>
-                <p class="orc-issue-card__meta">{{ issue_year }} archive issue</p>
-                <a class="orc-button orc-button--secondary" href="{{ file.path | relative_url }}">Open newsletter</a>
-              </article>
+              <a class="orc-issue-link" href="{{ file.path | relative_url }}" aria-label="{{ parts[2] }} 20{{ year_group.name }} newsletter">{{ parts[2] }}</a>
             {% endfor %}
           </div>
-        </section>
+        </details>
       {% endfor %}
     </div>
   {% else %}

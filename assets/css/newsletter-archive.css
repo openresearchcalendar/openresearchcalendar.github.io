@@ -1,6 +1,6 @@
 :root {
   --orc-accent: #ff7700;
-  --orc-accent-dark: #d86100;
+  --orc-accent-dark: #a44500;
   --orc-accent-soft: #fff4e8;
   --orc-border: #ead7c8;
   --orc-border-strong: #d9c2b0;
@@ -28,35 +28,17 @@
 
 .orc-archive-page h1,
 .orc-archive-page h2,
-.orc-archive-page h3,
 .orc-archive-page p {
   margin-top: 0;
 }
 
-.orc-panel,
-.orc-archive-stat,
-.orc-issue-card {
+.orc-panel {
+  padding: 1.3rem;
   min-width: 0;
   border: 1px solid var(--orc-border);
   border-radius: 22px;
   background: var(--orc-surface);
   box-shadow: var(--orc-shadow);
-}
-
-.orc-panel {
-  padding: 1.3rem;
-}
-
-.orc-panel__eyebrow,
-.orc-issue-card__eyebrow,
-.orc-archive-note__eyebrow,
-.orc-archive-stat__label {
-  margin-bottom: 0.45rem;
-  color: var(--orc-accent-dark);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .orc-archive-hero {
@@ -70,17 +52,17 @@
 
 .orc-archive-hero h1 {
   margin-bottom: 0.85rem;
+  color: var(--orc-text);
   font-size: clamp(2rem, 3vw, 2.9rem);
   line-height: 1.05;
 }
 
 .orc-archive-hero__intro,
-.orc-year-panel__count,
-.orc-issue-card__meta,
 .orc-archive-empty,
 .orc-archive-note p {
   color: var(--orc-text-muted);
-  line-height: 1.65;
+  line-height: 1.5;
+  margin-bottom: 0;
 }
 
 .orc-archive-actions {
@@ -88,6 +70,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.2rem;
+  font: 1rem var(--header-font);
 }
 
 .orc-button {
@@ -119,14 +102,16 @@
 }
 
 .orc-button:focus-visible,
-.orc-text-link:focus-visible {
-  outline: 3px solid rgba(255, 119, 0, 0.28);
+.orc-text-link:focus-visible,
+.orc-issue-link:focus-visible,
+.orc-year-panel__header:focus-visible {
+  outline: 3px solid var(--orc-accent-dark);
   outline-offset: 3px;
 }
 
 .orc-button--primary {
   background: var(--orc-accent);
-  color: #ffffff;
+  color: #21160c;
 }
 
 .orc-button--primary:hover,
@@ -147,26 +132,8 @@
   color: var(--orc-text);
 }
 
-.orc-archive-stats {
-  display: grid;
-  gap: 0.85rem;
-  margin-top: 1.3rem;
-}
-
-.orc-archive-stat {
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.92);
-}
-
-.orc-archive-stat__value {
-  margin-bottom: 0;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--orc-text);
-}
-
 .orc-archive-note {
-  align-self: start;
+  font-size: 1rem;
   padding: 1.1rem;
   border: 1px solid rgba(217, 194, 176, 0.8);
   border-radius: 20px;
@@ -174,11 +141,14 @@
 }
 
 .orc-archive-note h2 {
-  margin-bottom: 0.8rem;
+  color: var(--orc-accent-dark);
+  margin-bottom: 0.6rem;
   font-size: 1.3rem;
 }
 
 .orc-text-link {
+  display: inline-block;
+  margin-top: 0.65rem;
   color: var(--orc-accent-dark);
   font-weight: 700;
   text-decoration: none;
@@ -190,95 +160,119 @@
 }
 
 .orc-archive-years {
-  display: grid;
-  gap: 1.5rem;
+  padding: 0;
+  font-family: var(--header-font);
+}
+
+.orc-year-panel + .orc-year-panel {
+  border-top: 1px solid var(--orc-border);
 }
 
 .orc-year-panel__header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  margin-bottom: 1rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  scroll-margin-top: 5rem;
 }
 
-.orc-year-panel__header h2 {
-  margin-bottom: 0;
+.orc-year-panel__header::-webkit-details-marker {
+  display: none;
+}
+
+.orc-year-panel__header:hover,
+.orc-year-panel[open] > summary {
+  color: var(--orc-accent-dark);
+}
+
+.orc-year-panel__header:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
+.orc-year-panel__header::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid var(--orc-accent-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.orc-year-panel[open] > summary::after {
+  transform: rotate(225deg);
 }
 
 .orc-year-panel__count {
-  margin-bottom: 0;
-  font-weight: 600;
+  margin-left: auto;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--orc-text-muted);
 }
 
 .orc-year-grid {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 0 1.4rem 1.4rem;
 }
 
-.orc-issue-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  padding: 1rem;
-  background: linear-gradient(180deg, #ffffff, #fffaf5);
-}
-
-.orc-issue-card h3,
-.orc-issue-card__meta {
-  margin-bottom: 0;
-}
-
-.orc-issue-card h3 {
-  font-size: 1.2rem;
+.orc-issue-link {
+  padding: 0.75rem 0.25rem;
+  border: 1px solid var(--orc-border);
+  border-radius: 10px;
+  background: var(--orc-surface-muted);
   color: var(--orc-text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
 }
 
-.orc-issue-card .orc-button {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-.orc-archive-empty {
-  margin-bottom: 0;
+.orc-issue-link:hover,
+.orc-issue-link:focus {
+  border-color: var(--orc-accent);
+  background: var(--orc-accent-soft);
+  color: var(--orc-accent-dark);
+  text-decoration: underline;
 }
 
 @media (min-width: 860px) {
   .orc-archive-hero {
-    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    align-items: center;
   }
+}
 
-  .orc-archive-stats {
+@media (max-width: 859px) {
+  .orc-year-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
   .orc-archive-page {
-    padding-left: 0.35rem;
-    padding-right: 0.35rem;
+    padding-inline: 0;
   }
 
-  .orc-panel,
-  .orc-archive-stat,
-  .orc-issue-card {
-    border-radius: 18px;
-  }
-
-  .orc-panel {
+  .orc-archive-hero {
     padding: 1rem;
   }
 
-  .orc-archive-actions,
-  .orc-issue-card .orc-button {
+  .orc-archive-actions .orc-button {
     width: 100%;
   }
 
-  .orc-archive-actions .orc-button,
-  .orc-issue-card .orc-button {
-    width: 100%;
+  .orc-year-panel__header {
+    padding-inline: 1rem;
+  }
+
+  .orc-year-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 1rem 1rem;
   }
 }
